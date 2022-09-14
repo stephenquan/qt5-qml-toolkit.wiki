@@ -27,7 +27,10 @@ ColumnLayout {
                 Text { width: parent.width; text: city + ", " + country }       
             }       
         }       
-    }       
+    }
+    Text {
+        text: qsTr("Items: %1 filtered / %2 total").arg(filterDelegateModel.count).arg(cities.count)
+    }
     ProgressBar {
         Layout.fillWidth: true
         from: 0 
