@@ -21,11 +21,25 @@ ColumnLayout {
             filter: searchTextField.text
                     ? (e) => e.city.toLowerCase().indexOf(searchTextField.text.toLowerCase()) !== -1
                     : null  
-            delegate: Frame { 
+            delegate: Frame {
+                id: frame
                 width: ListView.view.width - 20
-                background: Rectangle { color: (index & 1) ? "#f0f0f0" : "#e0e0e0" }       
-                Text { width: parent.width; text: city + ", " + country }       
-            }       
+                background: Rectangle {
+                    color: (frame.FilterDelegateModel.visibleIndex & 1) ? "#f0f0f0" : "#e0e0e0"
+                    border.color: "#c0c0c0"
+                }
+                RowLayout {
+                    width: parent.width
+                    Text {
+                        text: (frame.FilterDelegateModel.visibleIndex + 1)
+                        color: "#808080"
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: city + ", " + country
+                    }
+                }
+            }
         }       
     }
     Text {
@@ -36,6 +50,7 @@ ColumnLayout {
         from: 0 
         to: 100 
         value: filterDelegateModel.progress
+        visible: filterDelegateModel.running
     }       
 }
 ```
