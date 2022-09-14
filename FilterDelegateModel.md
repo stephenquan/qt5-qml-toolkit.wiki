@@ -1,0 +1,38 @@
+FilterDelegateModel implements a lightweight wrapper on the DelegateModel so that it can display filtered records from a source ListModel. Records are tested against a `filter` JavaScript function for every record on the list model. There's a simple property binding on `count` reacting to additions on the source ListModel so that we incrementally apply `filter` on new records. There's a 50ms batch processing threshold to mitigate the UI/UX from freezing should the source ListModel contain more than 1000 records. If there are fewer than 1000 records, you needn't worry about the 50ms threshold as the filtering would appear to be near instant.
+
+```
+ColumnLayout {
+    TextField { id: searchTextField; Layout.fillWidth: true }       
+    ListView {
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        clip: true
+        ScrollBar.vertical: ScrollBar { width: 20 }
+        model: FilterDelegateModel {
+            id: filterDelegateModel
+            model:  ListModel {
+                id: cities
+                ListElement { country: "USA"; city:"California" }
+                ListElement { country: "USA"; city:"New York" } 
+                ListElement { country: "AUS"; city:"Victoria" }
+                ListElement { country: "AUS"; city:"New South Wales" }
+                ListElement { country: "AUS"; city:"ACT" }
+            }       
+            filter: searchTextField.text
+                    ? (e) => e.city.toLowerCase().indexOf(searchTextField.text.toLowerCase()) !== -1
+                    : null  
+            delegate: Frame { 
+                width: ListView.view.width - 20
+                background: Rectangle { color: (index & 1) ? "#f0f0f0" : "#e0e0e0" }       
+                Text { width: parent.width; text: city + ", " + country }       
+            }       
+        }       
+    }       
+    ProgressBar {
+        Layout.fillWidth: true
+        from: 0 
+        to: 100 
+        value: filterDelegateModel.progress
+    }       
+}
+```
